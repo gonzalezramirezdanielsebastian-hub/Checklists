@@ -1,0 +1,258 @@
+/* Variables principales con un morado lindo */
+:root {
+  --main-color: #22232b;
+  --acento: #8b5cf6;
+  --acento-hover: #7c3aed;
+  --borde: #312e4d;
+  --bg-body: #161124;
+  --bg-gradiente: linear-gradient(160deg, #1b1330 0%, #261742 55%, #141022 100%);
+  --bg-surface: rgba(36, 26, 61, 0.88);
+  --bg-dark: #100b1d;
+  --text-light: #f5f3ff;
+  --bg-red: #c63232;
+  --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Reset básico y scrollbar */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-color: var(--acento) var(--bg-body);
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  background: var(--bg-gradiente);
+  background-attachment: fixed;
+  color: var(--text-light);
+}
+
+/* Encabezado fijo con título centrado */
+.header_main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  padding: 0 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(16, 11, 29, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+  z-index: 10;
+}
+
+.header_main h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  text-align: center;
+}
+
+.header_main h1 span {
+  color: var(--acento);
+}
+
+/* Contenedor principal */
+.main_main {
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  padding: 112px 20px 20px;
+}
+
+.main_main .container {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Formulario de tareas */
+.main_main form {
+  background-color: var(--bg-surface);
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  box-shadow: var(--box-shadow);
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.main_main form .form_input {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  background-color: var(--bg-dark);
+  color: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.main_main form .form_input:focus {
+  outline: 1px solid var(--acento);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+}
+
+.main_main form .form_button {
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--acento);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.main_main form .form_button:hover {
+  background-color: var(--acento-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+}
+
+.main_main form .form_button span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Aviso de campo vacío y lista vacía */
+.aviso {
+  margin: 0 0 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: rgba(198, 50, 50, 0.18);
+  border: 1px solid var(--bg-red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.main_main .alert {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.main_main .alert span {
+  font-weight: 700;
+  text-align: center;
+  display: block;
+}
+
+/* Tarjetas de tareas con color asignado por tarea */
+.main_main .task_main {
+  width: 100%;
+  padding: 20px;
+  border-radius: 14px;
+  background-color: var(--task-bg, var(--bg-surface));
+  color: var(--main-color);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 5px solid var(--acento);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--box-shadow);
+  margin: 0 0 20px;
+  animation: entrar 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+}
+
+.main_main .task_main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.28);
+}
+
+.green {
+  opacity: 0.65;
+}
+
+.main_main .task_main.green {
+  border-left-color: #2e7d32;
+}
+
+.main_main .task_main p {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--main-color);
+  overflow-wrap: anywhere;
+  margin: 0 12px 0 0;
+}
+
+/* Botones de acción por tarea */
+.main_main .task_main .task_icons-group {
+  width: fit-content;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.main_main .task_main .task_icons-group .task_action-btn {
+  width: 68px;
+  height: 30px;
+  transition: ease 0.27s;
+  pointer-events: all;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  border: 1px solid var(--borde);
+  box-shadow: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.main_main .task_main .task_icons-group .task_action-btn:hover {
+  background-color: var(--acento);
+  border-color: var(--acento);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+  opacity: 1;
+}
+
+.main_main .task_main .task_icons-group .task_trash-icon:hover {
+  background-color: var(--bg-red);
+  border-color: var(--bg-red);
+  box-shadow: 0 0 10px rgba(198, 50, 50, 0.7);
+}
+
+/* Pie de página */
+.footer_main {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid var(--borde);
+  background-color: var(--bg-dark);
+  margin-top: 60px;
+}
+
+/* Clases de estado y animación */
+.d-block {
+  display: block;
+}
+
+.d-none {
+  display: none;
+}
+
+.line-through {
+  text-decoration: line-through;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

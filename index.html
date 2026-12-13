@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gonzalez Ramirez Daniel Sebastian</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="shortcut icon" href="icono_que_hice.png" type="image/x-icon">
+</head>
+<body>
+    <header class="header_main">
+        <h1>Lista to do</h1>
+    </header>
+    <main class="main_main">
+        <div class="container">
+            <form id="form">
+                <input type="text" placeholder="Input task..." id="input" class="form_input">
+                <button type="submit" class="form_button"><span>Insertar tarea</span></button>
+            </form>
+            <p class="aviso d-none" id="aviso" role="alert">Ingresa una tarea pa agregarla</p>
+            <div class="tasks-list" id="tasks-list"></div>
+        </div>
+        <template id="template">
+            <div class="task_main yellow">
+                <p>Tarea #1</p>
+                <div class="task_icons-group">
+                    <button class="task_action-btn task_undo-icon d-none">
+                        Undo
+                    </button>
+                    <button class="task_action-btn task_check-icon d-block">
+                        <span>Check</span>
+                    </button>
+                    <button class="task_action-btn task_trash-icon">
+                        <span>Delete</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+    </main>
+    <footer class="footer_main">
+        <p>Daniel Sebastian Gonzalez Ramirez</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
